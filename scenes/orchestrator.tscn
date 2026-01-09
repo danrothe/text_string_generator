@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://cngjavl5u5gwb"]
+
+[ext_resource type="Script" uid="uid://d1022uqlb3rew" path="res://scenes/orchestrator.gd" id="1_colcd"]
+[ext_resource type="Theme" uid="uid://b2xea7jo1voyl" path="res://theme/theme.tres" id="2_6prmu"]
+[ext_resource type="PackedScene" uid="uid://cwrj2qaemwrho" path="res://scenes/close_button.tscn" id="4_hiveq"]
+
+[node name="Orchestrator" type="Node2D"]
+script = ExtResource("1_colcd")
+
+[node name="scene_container" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ui" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6prmu")
+
+[node name="exit" parent="ui" instance=ExtResource("4_hiveq")]
+layout_mode = 0
+offset_left = 1838.0
+offset_top = 20.0
+offset_right = 1902.0
+offset_bottom = 84.0

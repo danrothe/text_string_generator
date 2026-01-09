@@ -1,0 +1,52 @@
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://b2xea7jo1voyl"]
+
+[ext_resource type="Texture2D" uid="uid://blx8thngvav3j" path="res://theme/Blue_Buttons_Pixel.png" id="1_7ehot"]
+[ext_resource type="Texture2D" uid="uid://dpxbm2n67otgu" path="res://theme/Gray_Buttons_Pixel.png" id="1_mwjkh"]
+[ext_resource type="Texture2D" uid="uid://y3asjes4qulg" path="res://assets/img/gui/btn_icon_arrow_down.png" id="3_4yjuo"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xu6fy"]
+texture = ExtResource("1_mwjkh")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vepwh"]
+texture = ExtResource("1_7ehot")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ld8t8"]
+texture = ExtResource("1_7ehot")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sy2xy"]
+texture = ExtResource("1_7ehot")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(160, 0, 16, 16)
+
+[resource]
+default_font_size = 60
+BoxContainer/constants/separation = 22
+Button/constants/h_separation = 24
+Button/font_sizes/font_size = 60
+Button/styles/disabled = SubResource("StyleBoxTexture_xu6fy")
+Button/styles/hover = SubResource("StyleBoxTexture_vepwh")
+Button/styles/normal = SubResource("StyleBoxTexture_ld8t8")
+Button/styles/pressed = SubResource("StyleBoxTexture_sy2xy")
+HBoxContainer/constants/separation = 22
+OptionButton/font_sizes/font_size = 60
+OptionButton/icons/arrow = ExtResource("3_4yjuo")
+PopupMenu/font_sizes/font_size = 60
+VBoxContainer/constants/separation = 22

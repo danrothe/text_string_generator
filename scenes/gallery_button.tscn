@@ -1,0 +1,72 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0bx6voaidfg7"]
+
+[ext_resource type="Theme" uid="uid://b2xea7jo1voyl" path="res://theme/theme.tres" id="1_yjody"]
+[ext_resource type="Texture2D" uid="uid://bu76k254je2o" path="res://assets/img/bg/sfw_bg.png" id="3_uvb0b"]
+
+[sub_resource type="GDScript" id="GDScript_ns8aj"]
+script/source = "extends Control
+
+@export var level_number: int = 0
+var orchestration_node
+
+func _ready() -> void:
+	if level_number < game.levels.size():
+		var texture = load(game.levels[level_number].thumb)
+		$button.icon = texture
+	if level_number > game.highest_unlocked_level:
+		$button/black.show()
+	orchestration_node = self.get_parent().get_parent().get_parent().get_parent().get_parent()
+	
+func _on_button_pressed() -> void:
+	#print(\"level number: \", level_number)
+	#print(\"game.highest_unlocked_level: \", game.highest_unlocked_level)
+	#print(\"game.replay_mode: \", game.replay_mode)
+	if game.replay_mode == game.replay_modes.VIEW:
+		if level_number <= game.highest_unlocked_level:
+			game.level_number = level_number
+			orchestration_node.change_scene(game.SCENES.VIEWER)
+	elif game.replay_mode == game.replay_modes.REPLAY:
+		if level_number <= game.highest_unlocked_level:
+			game.level_number = level_number
+			orchestration_node.change_scene(game.SCENES.LEVEL)
+"
+
+[node name="gallery_button" type="Control"]
+layout_mode = 3
+anchor_right = 0.147
+anchor_bottom = 0.167
+offset_right = 0.76001
+offset_bottom = -0.360016
+script = SubResource("GDScript_ns8aj")
+
+[node name="button" type="Button" parent="."]
+show_behind_parent = true
+custom_minimum_size = Vector2(283, 180)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_yjody")
+icon = ExtResource("3_uvb0b")
+icon_alignment = 1
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="black" type="ColorRect" parent="button"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 0.87451)
+
+[connection signal="pressed" from="button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="button" to="button" method="_on_pressed"]

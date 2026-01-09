@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://b1qllgw5suxof"]
+
+[ext_resource type="Texture2D" uid="uid://blx8thngvav3j" path="res://theme/Blue_Buttons_Pixel.png" id="1_3ujup"]
+
+[resource]
+texture = ExtResource("1_3ujup")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
